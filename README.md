@@ -67,5 +67,5 @@ M.R. X – Your Assistant, Your Companion, Your Technology. 🚀
 ---
 
 <p align="center">
-  © 2026 SHANI | M.R. X
+  © 2027 SHANI | M.R. X
 </p>
