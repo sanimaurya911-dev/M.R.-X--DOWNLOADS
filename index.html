@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050914">
+  <meta name="description" content="Download M.R. X, your personal Android AI assistant. Voice commands, Indian language support and offline reminders.">
+  <title>M.R. X | Your Personal AI Assistant</title>
+  <style>
+    :root {
+      --bg: #050914; --panel: rgba(12, 25, 48, .72); --cyan: #54eaff;
+      --blue: #398cff; --violet: #9b78ff; --muted: #a8b8d2; --white: #f4f9ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--white); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 5%, rgba(27, 105, 190, .24), transparent 38%),
+        radial-gradient(ellipse at 85% 55%, rgba(111, 54, 190, .12), transparent 35%), var(--bg);
+      line-height: 1.6; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .16; z-index: -1;
+      background-image: linear-gradient(rgba(90,180,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(90,180,255,.12) 1px, transparent 1px);
+      background-size: 44px 44px; mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, 91%); margin: auto; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
+    .brand { font-weight:900; letter-spacing:2px; font-size:1.15rem; }
+    .brand span { color:var(--cyan); text-shadow:0 0 18px #54eaff88; }
+    nav { display:flex; gap:24px; }
+    nav a { color:var(--muted); text-decoration:none; font-size:.92rem; }
+    nav a:hover { color:var(--cyan); }
+    .status { display:inline-flex; align-items:center; gap:8px; color:#9fffd0; font-size:.78rem; letter-spacing:1.5px; text-transform:uppercase; }
+    .status i { width:7px; height:7px; border-radius:50%; background:#54ffad; box-shadow:0 0 12px #54ffad; }
+    .hero { text-align:center; padding:54px 0 78px; position:relative; }
+    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:3px; font-size:.76rem; font-weight:800; }
+    h1 { font-size:clamp(3rem, 10vw, 6.4rem); line-height:.98; letter-spacing:-.065em; margin:20px 0 18px; }
+    h1 span { background:linear-gradient(100deg,#fff 10%,var(--cyan) 52%,#a58aff 90%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { max-width:680px; margin:0 auto 28px; color:var(--muted); font-size:clamp(1rem,2.4vw,1.16rem); }
+    .core-wrap { width:230px; height:230px; margin:0 auto 28px; display:grid; place-items:center; position:relative; }
+    .core, .ring { position:absolute; border-radius:50%; }
+    .core {
+      width:108px; height:108px; display:grid; place-items:center; font-size:2.7rem;
+      background:radial-gradient(circle at 35% 28%,#d8ffff 0,#4adfff 12%,#1474bd 42%,#111c49 74%);
+      box-shadow:0 0 28px #42dfff, 0 0 75px #238bff88, inset 0 0 22px #fff8;
+      animation: corePulse 3s ease-in-out infinite;
+    }
+    .ring { border:1px solid rgba(84,234,255,.55); box-shadow:0 0 18px #36cfff33,inset 0 0 18px #36cfff22; }
+    .ring.one { width:150px;height:150px;border-style:dashed; animation:spin 12s linear infinite; }
+    .ring.two { width:194px;height:194px;border-color:rgba(155,120,255,.65); border-width:2px 1px; animation:spin 17s linear infinite reverse; }
+    .ring.three { width:226px;height:226px;border-style:dotted; animation:spin 26s linear infinite; }
+    .ring.one::after,.ring.two::after,.ring.three::after { content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);top:12%;left:15%; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes corePulse { 50% { transform:scale(1.07); filter:brightness(1.2); } }
+    .actions { display:flex; justify-content:center; gap:13px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 23px; border-radius:12px; text-decoration:none; font-weight:850; transition:.2s; }
+    .btn.primary { color:#04101d; background:linear-gradient(100deg,var(--cyan),#7eaaff 60%,#b69aff); box-shadow:0 8px 34px #39cfff3b; }
+    .btn.secondary { border:1px solid #395477; background:#0c1930aa; color:#dcecff; }
+    .btn:hover { transform:translateY(-3px); filter:brightness(1.12); }
+    .meta { color:#8498b7; font-size:.82rem; margin-top:15px; }
+    section { padding:52px 0; }
+    .section-head { text-align:center; margin-bottom:28px; }
+    .section-head h2 { font-size:clamp(1.8rem,5vw,2.5rem); margin:8px 0; letter-spacing:-.04em; }
+    .section-head p { color:var(--muted); margin:0; }
+    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .card { padding:22px; border:1px solid #263c5c; border-radius:17px; background:linear-gradient(145deg,rgba(17,37,67,.78),rgba(8,17,34,.82)); box-shadow:0 14px 40px #0002; }
+    .ico { font-size:1.8rem; filter:drop-shadow(0 0 9px #4adfff66); }
+    .card h3 { margin:10px 0 5px; font-size:1.05rem; }
+    .card p { margin:0; color:var(--muted); font-size:.9rem; }
+    .download-panel { text-align:center; padding:36px 22px; border:1px solid #3a5e86; border-radius:24px; background:radial-gradient(ellipse at 50% 0%,#164a7180,transparent 65%),linear-gradient(145deg,#101f3b,#0a1225); box-shadow:0 20px 70px #0004; }
+    .download-panel h2 { font-size:clamp(1.8rem,5vw,2.5rem); margin:0 0 8px; }
+    .download-panel p { color:var(--muted); margin:0 0 20px; }
+    .pills { display:flex; gap:9px; justify-content:center; flex-wrap:wrap; margin:20px 0 25px; }
+    .pill { border:1px solid #365477; border-radius:99px; padding:6px 12px; color:#c9dcf5; font-size:.82rem; background:#07142699; }
+    .developer { text-align:center; color:var(--muted); }
+    .developer strong { color:var(--cyan); letter-spacing:2px; }
+    footer { border-top:1px solid #1d304b; padding:25px 0 34px; text-align:center; color:#8194b1; font-size:.86rem; }
+    footer strong { color:#dcecff; }
+    @media(max-width:760px) { .grid { grid-template-columns:repeat(2,1fr); } nav { gap:13px; } }
+    @media(max-width:480px) { header { padding:16px 0; } nav a { font-size:.8rem; } .status { display:none; } .hero { padding:42px 0 55px; } .grid { grid-template-columns:1fr 1fr; gap:10px; } .card { padding:16px 13px; } .core-wrap { transform:scale(.88); margin-top:-10px; margin-bottom:5px; } .btn { width:100%; } .actions { padding:0 12px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="M.R. X home" style="text-decoration:none">M.R. <span>X</span></a>
+    <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#download">Download</a></nav>
+    <div class="status"><i></i> Android assistant</div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="core-wrap" aria-label="Animated futuristic AI core">
+        <div class="ring three"></div><div class="ring two"></div><div class="ring one"></div>
+        <div class="core">🤖</div>
+      </div>
+      <div class="eyebrow">Your personal AI companion</div>
+      <h1>Meet <span>M.R. X</span></h1>
+      <p class="lead">A smart Android assistant designed to make everyday tasks easier with voice commands, friendly conversations and helpful reminders.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/sanimaurya911-dev/M.R.-X--DOWNLOADS/releases/download/v1.0.0/M.R.X-v1.0.0.apk">↓ DOWNLOAD APK</a>
+        <a class="btn secondary" href="https://github.com/sanimaurya911-dev/M.R.-X--DOWNLOADS/releases/latest">View GitHub Release ↗</a>
+      </div>
+      <div class="meta">Android APK &nbsp;·&nbsp; Version 1.0.0 &nbsp;·&nbsp; 8.46 MB</div>
+    </section>
+
+    <section class="wrap" id="features">
+      <div class="section-head"><div class="eyebrow">Capabilities</div><h2>Technology that helps you</h2><p>Simple, useful features for your everyday life.</p></div>
+      <div class="grid">
+        <article class="card"><div class="ico">🎙️</div><h3>Voice Commands</h3><p>Interact with your assistant using voice commands.</p></article>
+        <article class="card"><div class="ico">🌏</div><h3>Indian Languages</h3><p>Hindi, English, Bengali, Bhojpuri and more language support.</p></article>
+        <article class="card"><div class="ico">⏰</div><h3>Offline Reminders</h3><p>Schedule local reminders without an AI API key.</p></article>
+        <article class="card"><div class="ico">🔔</div><h3>Notifications</h3><p>Receive Android notifications when reminders are due.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="download">
+      <div class="download-panel">
+        <div class="eyebrow">Get the app</div>
+        <h2>Ready to meet M.R. X?</h2>
+        <p>Download the official Android APK from the first release.</p>
+        <div class="pills"><span class="pill">Version 1.0.0</span><span class="pill">Android</span><span class="pill">APK · 8.46 MB</span><span class="pill">By SHANI</span></div>
+        <a class="btn primary" href="https://github.com/sanimaurya911-dev/M.R.-X--DOWNLOADS/releases/download/v1.0.0/M.R.X-v1.0.0.apk">↓ DOWNLOAD M.R. X</a>
+      </div>
+    </section>
+    <section class="wrap developer"><div class="eyebrow">Independent project</div><p>Designed and developed with ❤️ by <strong>SHANI</strong></p></section>
+  </main>
+
+  <footer><div class="wrap">© 2027 <strong>SHANI · M.R. X</strong>. All rights reserved.</div></footer>
+</body>
+</html>
